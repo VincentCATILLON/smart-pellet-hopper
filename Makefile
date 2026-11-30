@@ -1,7 +1,5 @@
-BOARD := esp32:esp32:esp32c6:CDCOnBoot=cdc,PartitionScheme=zigbee,ZigbeeMode=ed,FlashSize=8M,DebugLevel=none,EraseFlash=all
-
+BOARD := esp32:esp32:esp32c6:CDCOnBoot=cdc,PartitionScheme=zigbee,ZigbeeMode=ed,FlashSize=8M,DebugLevel=none,EraseFlash=none
 PORT ?= $(firstword $(wildcard /dev/cu.usbmodem*))
-
 SKETCH := firmware
 
 .PHONY: build flash monitor dev ports
@@ -20,3 +18,12 @@ dev: flash
 
 ports:
 	arduino-cli board list
+
+.PHONY: test
+CXX ?= c++
+test:
+	mkdir -p .build
+	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/grid_test.cpp firmware/src/processing/grid_processor.cpp firmware/src/processing/volume_calculator.cpp -o .build/grid_test
+	.build/grid_test
+	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/volume_test.cpp firmware/src/processing/volume_calculator.cpp -o .build/volume_test
+	.build/volume_test

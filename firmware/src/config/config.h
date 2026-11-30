@@ -1,0 +1,19 @@
+#pragma once
+#include <cstddef>
+#include <cstdint>
+
+namespace config {
+constexpr bool SIMULATION_MODE = true;
+constexpr size_t GRID_SIZE = 8;
+constexpr uint8_t SENSOR_ENDPOINT = 1;
+constexpr uint32_t REPORT_INTERVAL_MS = 5000;
+constexpr float HORIZONTAL_FOV_DEG = 45.0f;
+constexpr float VERTICAL_FOV_DEG = 45.0f;
+constexpr uint16_t INVALID_DISTANCE = 0xFFFF;
+constexpr uint16_t SIMULATION_MIN_DISTANCE_MM = 50;
+constexpr uint16_t SIMULATION_MAX_DISTANCE_MM = 650;
+constexpr uint16_t SIMULATION_STEP_MM = 10;
+// Keep the model ID currently paired in Zigbee2MQTT.
+constexpr char MANUFACTURER[] = "DIY";
+constexpr char MODEL[] = "HOPPER-TOF-DEV-V2";
+}
