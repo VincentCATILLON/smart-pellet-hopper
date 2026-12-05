@@ -39,8 +39,6 @@ void printFrameJson(const SensorFrame& frame) {
     Serial.print(frame.simulation ? "true" : "false");
     Serial.print(",\"grid\":{\"8x8\":");
     printGrid(frame.grid8x8);
-    Serial.print(",\"6x6\":");
-    printGrid(frame.grid6x6);
     Serial.print(",\"4x4\":");
     printGrid(frame.grid4x4);
     Serial.print(",\"2x2\":");

@@ -5,8 +5,8 @@
 
 template <size_t N>
 Grid<N> extractGrid(const Grid<8>& source) {
-    static_assert(N >= 2 && N <= 8 && N % 2 == 0,
-                  "Grid size must be 2, 4, 6 or 8");
+    static_assert(N == 2 || N == 4 || N == 8,
+                  "Grid size must be 2, 4 or 8");
     constexpr size_t offset = (config::GRID_SIZE - N) / 2;
     Grid<N> result{};
     for (size_t row = 0; row < N; ++row) {

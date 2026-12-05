@@ -9,7 +9,6 @@ int main() {
             input.raw[r][c] = 100 + r * 8 + c;
     auto frame = computeFrame(input, 42);
     assert(frame.sequence == 42);
-    assert(frame.grid6x6.raw[0][0] == 109);
     assert(frame.grid4x4.raw[0][0] == 118);
     assert(frame.grid2x2.raw[0][0] == 127);
     assert(frame.grid2x2.raw[1][1] == 136);
