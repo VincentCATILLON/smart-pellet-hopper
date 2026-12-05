@@ -17,10 +17,10 @@ uint32_t sequence = 0;
 
 void setup() {
     Serial.begin(115200);
-    delay(1000);
+    delay(2000);
     randomSeed(micros());
     if (!sensor.begin()) {
-        Serial.println("Sensor initialization failed (physical driver not implemented)");
+        Serial.println("Sensor initialization failed");
         while (true) delay(1000);
     }
     Serial.println("Initializing Zigbee...");
