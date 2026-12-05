@@ -29,7 +29,11 @@ void ZigbeeTransport::publish(const SensorFrame& frame) {
     if (!std::isfinite(distance)) return;
     hopperSensor.setAnalogInput(distance);
     if (!hopperSensor.reportAnalogInput()) {
-        Serial.println("Zigbee report failed (binding may still be pending)");
+        if (hopperSensor.reportAnalogInputToCoordinator()) {
+            Serial.printf("Zigbee report to coordinator: %.2f mm (4x4 average)\n", distance);
+        } else {
+            Serial.println("Zigbee report failed (bound and direct)");
+        }
         return;
     }
     Serial.printf("Zigbee report: %.2f mm (4x4 average)\n", distance);

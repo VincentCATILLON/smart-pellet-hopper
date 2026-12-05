@@ -6,6 +6,19 @@ class ZigbeeAnalogExtended : public ZigbeeAnalog {
 public:
     using ZigbeeAnalog::ZigbeeAnalog;
 
+    bool reportAnalogInputToCoordinator() {
+        ezb_zcl_report_attr_cmd_t report{};
+        // Zigbee2MQTT receives reports on endpoint 1 of the coordinator (0x0000).
+        ezb_address_set_short(&report.cmd_ctrl.dst_addr, 0x0000);
+        report.cmd_ctrl.dst_ep = 1;
+        report.cmd_ctrl.src_ep = getEndpoint();
+        report.cmd_ctrl.cluster_id = EZB_ZCL_CLUSTER_ID_ANALOG_INPUT;
+        report.cmd_ctrl.manuf_code = EZB_ZCL_STD_MANUF_CODE;
+        report.cmd_ctrl.fc.direction = EZB_ZCL_CMD_DIRECTION_TO_CLI;
+        report.payload.attr_id = EZB_ZCL_ATTR_ANALOG_INPUT_PRESENT_VALUE_ID;
+        return reportClusterAttribute(&report);
+    }
+
     bool setAnalogInputEngineeringUnits(uint16_t units) {
         engineeringUnits = units;
         return configureEpClusterAttr(
