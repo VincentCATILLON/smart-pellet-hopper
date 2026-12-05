@@ -1,0 +1,13 @@
+"""Configuration keys for Pellet Hopper."""
+
+DOMAIN = "pellet_hopper"
+SOURCE = "source"
+WIDTH = "width_cm"
+DEPTH = "depth_cm"
+HEIGHT = "height_cm"
+STRAIGHT_HEIGHT = "straight_height_cm"
+OFFSET = "offset_cm"
+SHAPE = "shape"
+TAPER_HEIGHT = "taper_height_cm"
+BOTTOM_WIDTH = "bottom_width_cm"
+BOTTOM_DEPTH = "bottom_depth_cm"

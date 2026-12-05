@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up a pellet hopper",
+        "description": "Measure inside the hopper. The two heights add up to the total height. The calculation places the full level at the sensor.",
+        "data": {
+          "name": "Hopper name",
+          "source": "Distance sensor",
+          "shape": "Hopper format",
+          "width_cm": "Interior width (cm)",
+          "straight_height_cm": "Straight section height (cm)",
+          "taper_height_cm": "Pointed section height (cm)"
+        },
+        "data_description": {
+          "width_cm": "Measure one side of the square in the straight section.",
+          "straight_height_cm": "Measure from the full level to where the walls begin to slope.",
+          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure the pellet hopper",
+        "description": "Measure inside the hopper. The two heights add up to the total height. The calculation places the full level at the sensor.",
+        "data": {
+          "name": "Hopper name",
+          "source": "Distance sensor",
+          "shape": "Hopper format",
+          "width_cm": "Interior width (cm)",
+          "straight_height_cm": "Straight section height (cm)",
+          "taper_height_cm": "Pointed section height (cm)"
+        },
+        "data_description": {
+          "width_cm": "Measure one side of the square in the straight section.",
+          "straight_height_cm": "Measure from the full level to where the walls begin to slope.",
+          "taper_height_cm": "Measure vertically from the start of the slope to the bottom, along the sensor axis."
+        }
+      }
+    },
+    "abort": {
+      "reconfigure_successful": "Pellet hopper configuration updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "volume": {
+        "name": "{hopper} · Remaining volume"
+      },
+      "fill": {
+        "name": "{hopper} · Fill level"
+      }
+    }
+  },
+  "selector": {
+    "shape": {
+      "options": {
+        "tapered_bottom": "Square top, pointed bottom"
+      }
+    }
+  }
+}
