@@ -47,7 +47,11 @@ layout (two 0x140000-byte application slots). Install the OTA-capable
 firmware once with `make flash`, then interview the device again in
 Zigbee2MQTT to refresh its endpoint descriptors. Keep its pairing.
 
-1. Increase `ota::VERSION` in `firmware/src/config/ota.h` for every release.
+1. Set `ota::VERSION` in `firmware/src/config/ota.h` to a stable SemVer
+   release (MAJOR.MINOR.PATCH, up to 16 characters). Increment
+   `ota::FILE_VERSION` for each published image, including rebuilds.
+   Zigbee2MQTT displays the release as the firmware ID (e.g. `0.4.1`).
+   Its OTA version fields use the numeric file version (e.g. `5`).
    Keep the private manufacturer and image type stable for this hardware.
 2. Run `make ota` in this directory. The output is
    `.build/ota/hopper-v<VERSION>.zigbee`. This does not flash the board.

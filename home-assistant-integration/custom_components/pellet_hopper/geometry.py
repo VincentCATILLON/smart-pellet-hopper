@@ -33,6 +33,13 @@ class HopperVolumes:
         return 100 * self.remaining_l / self.capacity_l
 
 
+def display_fill(percent: float, previous: int | None) -> int:
+    """Hold the last integer an extra 0.2 percentage points past a rounding boundary."""
+    if previous is not None and previous - 0.7 < percent < previous + 0.7:
+        return previous
+    return int(percent + 0.5)
+
+
 _CM_PER_UNIT = {"mm": 0.1, "cm": 1, "m": 100, "in": 2.54, "ft": 30.48}
 
 

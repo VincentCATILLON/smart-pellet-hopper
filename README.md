@@ -9,7 +9,7 @@ VL53L5CX ──I²C──▶ ESP32-C6 ──Zigbee──▶ Zigbee2MQTT ──MQ
   8×8 distances          central 4×4 average                  liters and %
 ```
 
-The firmware acquires an 8×8 frame and averages the valid distances in its central 4×4 region. It attempts to send the average in millimeters every five seconds. Zigbee2MQTT exposes the reading as `pellet_distance`. The full frame is available over the serial port for diagnostics.
+The firmware acquires an 8×8 frame and averages the valid distances in its central 4×4 region. It samples every five seconds and sends the first valid average in millimeters after connecting, then every five minutes. Zigbee2MQTT exposes the reading as `pellet_distance`. The full frame is available over the serial port for diagnostics.
 
 Home Assistant reads the distance entity and estimates the pellet surface height from the hopper's usable height, with the sensor at the full level. It uses the cross-section at each height to calculate the remaining volume and expresses that volume as a percentage of capacity.
 

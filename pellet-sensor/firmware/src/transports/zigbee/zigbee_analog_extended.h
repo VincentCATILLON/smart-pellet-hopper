@@ -7,12 +7,15 @@ class ZigbeeAnalogExtended : public ZigbeeAnalog {
 public:
     using ZigbeeAnalog::ZigbeeAnalog;
 
-    bool setDeviceInfo(uint32_t version, uint8_t hardware) {
+    bool setDeviceInfo(const char* version, uint32_t fileVersion, uint8_t hardware) {
         setHardwareVersion(hardware);
-        if (version <= UINT8_MAX) setVersion(version);
+        if (fileVersion <= UINT8_MAX) setVersion(fileVersion);
 
         // Zigbee character strings have a one-byte length prefix.
-        buildId[0] = snprintf(buildId + 1, sizeof(buildId) - 1, "v%lu", (unsigned long)version);
+        const size_t length = strlen(version);
+        if (!length || length > sizeof(buildId) - 1) return false;
+        buildId[0] = length;
+        memcpy(buildId + 1, version, length);
         const char* months = "JanFebMarAprMayJunJulAugSepOctNovDec";
         const char monthName[] = {__DATE__[0], __DATE__[1], __DATE__[2], 0};
         const char* month = strstr(months, monthName);
@@ -55,7 +58,7 @@ private:
                                       ezb_zcl_basic_cluster_desc_add_attr);
     }
 
-    char buildId[13]{};
+    char buildId[17]{};
     char dateCode[10]{};
     uint8_t powerSource = EZB_ZCL_BASIC_POWER_SOURCE_DC_SOURCE;
     uint16_t engineeringUnits = 0;
