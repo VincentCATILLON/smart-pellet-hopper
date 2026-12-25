@@ -1,10 +1,28 @@
 #pragma once
 #include "Zigbee.h"
+#include "ezbee/zcl/cluster/basic_desc.h"
 #include "ezbee/zcl/cluster/analog_input_desc.h"
 
 class ZigbeeAnalogExtended : public ZigbeeAnalog {
 public:
     using ZigbeeAnalog::ZigbeeAnalog;
+
+    bool setDeviceInfo(uint32_t version, uint8_t hardware) {
+        setHardwareVersion(hardware);
+        if (version <= UINT8_MAX) setVersion(version);
+
+        // Zigbee character strings have a one-byte length prefix.
+        buildId[0] = snprintf(buildId + 1, sizeof(buildId) - 1, "v%lu", (unsigned long)version);
+        const char* months = "JanFebMarAprMayJunJulAugSepOctNovDec";
+        const char monthName[] = {__DATE__[0], __DATE__[1], __DATE__[2], 0};
+        const char* month = strstr(months, monthName);
+        if (!month) return false;
+        dateCode[0] = snprintf(dateCode + 1, sizeof(dateCode) - 1, "%.4s%02d%02d",
+                               __DATE__ + 7, int(month - months) / 3 + 1, atoi(__DATE__ + 4));
+        return setBasicAttribute(EZB_ZCL_ATTR_BASIC_SW_BUILD_ID_ID, buildId) &&
+               setBasicAttribute(EZB_ZCL_ATTR_BASIC_DATE_CODE_ID, dateCode) &&
+               setBasicAttribute(EZB_ZCL_ATTR_BASIC_POWER_SOURCE_ID, &powerSource);
+    }
 
     bool reportAnalogInputToCoordinator() {
         ezb_zcl_report_attr_cmd_t report{};
@@ -31,5 +49,14 @@ public:
         );
     }
 private:
+    bool setBasicAttribute(uint16_t id, void* value) {
+        return configureEpClusterAttr("setDeviceInfo", EZB_ZCL_CLUSTER_ID_BASIC,
+                                      EZB_ZCL_CLUSTER_SERVER, id, value,
+                                      ezb_zcl_basic_cluster_desc_add_attr);
+    }
+
+    char buildId[13]{};
+    char dateCode[10]{};
+    uint8_t powerSource = EZB_ZCL_BASIC_POWER_SOURCE_DC_SOURCE;
     uint16_t engineeringUnits = 0;
 };
