@@ -28,3 +28,41 @@ The port command selects the first matching USB modem on macOS. If multiple devi
 | `make monitor PORT=/dev/cu.usbmodem2101` | Read measurements and Zigbee reports over the serial port |
 
 Set `PORT` to the port shown by `make ports`. The [Home Assistant integration](../home-assistant-integration/README.md) uses the reported distance to estimate the remaining volume and fill percentage.
+
+## Reset Zigbee pairing
+
+Enable joining in Zigbee2MQTT. After the sensor is ready, hold BOOT for
+at least five seconds, then release it when the serial monitor shows
+`Release BOOT to reset Zigbee`. The board resets its Zigbee settings on
+release and restarts to search for a network. Keep BOOT released during startup.
+
+Alternatively, send `RESET_ZIGBEE` followed by a newline over USB serial
+at 115200 baud. This triggers the same one-time reset. Normal restarts
+preserve pairing. Neither method changes Zigbee2MQTT's blocklist.
+
+## Zigbee firmware updates
+
+Build with Arduino-ESP32 4.0.0 and the Makefile's ESP32-C6 Zigbee partition
+layout (two 0x140000-byte application slots). Install the OTA-capable
+firmware once with `make flash`, then interview the device again in
+Zigbee2MQTT to refresh its endpoint descriptors. Keep its pairing.
+
+1. Increase `ota::VERSION` in `firmware/src/config/ota.h` for every release.
+   Keep the private manufacturer and image type stable for this hardware.
+2. Run `make ota` in this directory. The output is
+   `.build/ota/hopper-v<VERSION>.zigbee`. This does not flash the board.
+3. Open the **device's Info page → OTA → Custom firmware** in Zigbee2MQTT.
+   A generated device definition may be missing from the global OTA list.
+   Select the local .zigbee file, leave downgrade off, and start the update.
+   No permanent server configuration is required. The optional index.json
+   assumes the image is in the Zigbee2MQTT data directory.
+4. Keep power stable. Reporting pauses during transfer. Watch update.state
+   and update.progress in State. After reboot check the installed version
+   and confirm that pellet_distance changes again. Serial at 115200 baud
+   also reports the running version and OTA verification result.
+
+The new application must rejoin Zigbee and process a sensor frame within
+120 seconds or it requests rollback. This checks local readiness, not MQTT
+delivery. A reset before confirmation also allows bootloader rollback.
+Use only trusted images. The SHA-512 digest in the index and ESP image
+validation do not authenticate the publisher. Keep USB available for recovery.
