@@ -22,13 +22,13 @@ bool ZigbeeTransport::serviceOTA() {
 bool ZigbeeTransport::begin() {
     if (!Zigbee.role(ZIGBEE_END_DEVICE)) return false;
     if (!hopperSensor.setManufacturerAndModel(config::MANUFACTURER, config::MODEL)) return false;
-    if (!hopperSensor.setDeviceInfo(ota::VERSION, ota::HARDWARE_VERSION)) return false;
+    if (!hopperSensor.setDeviceInfo(ota::VERSION, ota::FILE_VERSION, ota::HARDWARE_VERSION)) return false;
     if (!hopperSensor.addAnalogInput()) return false;
     if (!hopperSensor.setAnalogInputApplication(0x00FF0000)) return false;
     if (!hopperSensor.setAnalogInputEngineeringUnits(30)) return false;
     hopperSensor.setAnalogInputDescription("Pellet distance");
     hopperSensor.setAnalogInputResolution(0.01f);
-    if (!hopperSensor.addOTAClient(ota::VERSION, 0xFFFFFFFF, ota::HARDWARE_VERSION, ota::MANUFACTURER, ota::IMAGE_TYPE)) return false;
+    if (!hopperSensor.addOTAClient(ota::FILE_VERSION, 0xFFFFFFFF, ota::HARDWARE_VERSION, ota::MANUFACTURER, ota::IMAGE_TYPE)) return false;
     hopperSensor.onOTAStateChange([](bool active) {
         updating.store(active);
         Serial.println(active ? "OTA started" : "OTA stopped");

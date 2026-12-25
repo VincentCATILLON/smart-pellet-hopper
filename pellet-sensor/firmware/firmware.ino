@@ -76,7 +76,7 @@ void setup() {
     esp_ota_img_states_t state;
     pendingUpdate = esp_ota_get_state_partition(esp_ota_get_running_partition(), &state) == ESP_OK &&
                     state == ESP_OTA_IMG_PENDING_VERIFY;
-    Serial.printf("Zigbee OTA firmware v%lu\n", (unsigned long)ota::VERSION);
+    Serial.printf("Zigbee OTA firmware %s (OTA %lu)\n", ota::VERSION, (unsigned long)ota::FILE_VERSION);
     Serial.println("Initializing Zigbee...");
     if (!transport.begin()) {
         Serial.println("Zigbee initialization failed");
