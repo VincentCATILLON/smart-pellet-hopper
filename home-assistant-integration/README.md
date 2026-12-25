@@ -2,7 +2,7 @@
 
 Pellet Hopper uses an existing distance sensor to estimate how much fuel is left in a hopper. It creates two Home Assistant sensors.
 
-- **Fill level** in percent
+- **Fill level** in whole percentages. To avoid flicker near a rounding boundary, 42% changes to 43% at 42.7% and back at 42.3%.
 - **Remaining volume** in liters
 
 The original distance remains available on the source entity. Supported units are `mm`, `cm`, `m`, `in`, and `ft`.

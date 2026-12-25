@@ -16,7 +16,7 @@ from .const import (
     BOTTOM_DEPTH, BOTTOM_WIDTH, DEPTH, HEIGHT, OFFSET, SHAPE, SOURCE, TAPER_HEIGHT,
     WIDTH,
 )
-from .geometry import HopperGeometry, HopperShape, calculate_volumes, distance_cm
+from .geometry import HopperGeometry, HopperShape, calculate_volumes, distance_cm, display_fill
 
 SENSORS = (
     SensorEntityDescription(
@@ -29,6 +29,7 @@ SENSORS = (
     ),
     SensorEntityDescription(
         key="fill",
+        suggested_display_precision=0,
         translation_key="fill",
         native_unit_of_measurement=PERCENTAGE,
         state_class=SensorStateClass.MEASUREMENT,
@@ -48,6 +49,7 @@ class PelletHopperSensor(SensorEntity):
     _attr_has_entity_name = True
     _attr_should_poll = False
     _attr_available = False
+    _attr_native_value = None
 
     def __init__(self, entry, description):
         self.entity_description = description
@@ -87,8 +89,7 @@ class PelletHopperSensor(SensorEntity):
             self._attr_native_value = None
             return
         volumes = calculate_volumes(distance, self._geometry)
-        value = (
-            volumes.remaining_l if self.entity_description.key == "volume"
-            else volumes.fill_percent
-        )
-        self._attr_native_value = round(value, 2)
+        if self.entity_description.key == "volume":
+            self._attr_native_value = round(volumes.remaining_l, 2)
+        else:
+            self._attr_native_value = display_fill(volumes.fill_percent, self._attr_native_value)
