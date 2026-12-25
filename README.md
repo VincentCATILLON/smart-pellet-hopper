@@ -34,3 +34,27 @@ The custom **Pellet Hopper** integration takes an existing Home Assistant distan
 The supported hopper shape has a square straight section and a pointed bottom. A wider upper section holds more pellets per centimeter of height, so half the height can represent less than half the capacity. The estimate uses the distance near the center of the hopper, and uneven piles can affect its accuracy.
 
 If the distance only changes after a manual refresh in Zigbee2MQTT, check the firmware's serial output for `Zigbee report failed` and inspect the `genAnalogInput` binding to the coordinator. The Home Assistant estimates update when the source distance entity receives a new value.
+
+## Zigbee2MQTT device definition
+
+The [external converter](zigbee2mqtt/mock3t-hopper.mjs) identifies
+`HOPPER-TOF-DEV-V2` as a mock3t pellet sensor and exposes `pellet_distance`
+in millimeters. In Zigbee2MQTT, open Settings → Dev console → External
+converters and save the file under its original name. Interview the device
+again to refresh the manufacturer and definition. The Info page should
+show external support. Firmware v3 and later report `mock3t` directly.
+
+Endpoint 1 uses the following Zigbee clusters.
+
+| Cluster | Role | Data |
+| --- | --- | --- |
+| genBasic | Server | Manufacturer, model, DC power, hardware revision, firmware build ID and build date (YYYYMMDD) |
+| genIdentify | Server | Standard identification cluster |
+| genAnalogInput | Server | presentValue in mm, averaged over valid central 4×4 zones |
+| genOta | Client | Firmware update queries |
+
+The converter binds the analog input to the coordinator. It publishes
+`pellet_distance` as whole millimeters using `Math.floor` and supports manual
+reads. Zigbee2MQTT provides `linkquality` from received packets. Its OTA
+status is separate from the firmware build ID. No battery, tank dimensions
+or fill percentage are reported by the sensor.
