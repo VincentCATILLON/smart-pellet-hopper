@@ -14,7 +14,10 @@ static std::atomic<bool> updating{false};
 bool ZigbeeTransport::serviceOTA() {
     static bool connected = false;
     const bool online = isConnected();
-    if (online && !connected) hopperSensor.requestOTAUpdate();
+    if (online && !connected) {
+        hasReported = false;
+        hopperSensor.requestOTAUpdate();
+    }
     connected = online;
     return updating.load();
 }
@@ -47,7 +50,9 @@ void ZigbeeTransport::publish(const SensorFrame& frame) {
         Serial.println("Zigbee not connected");
         return;
     }
-    // Temporary transport: full frame remains available over USB.
+    // Sample independently so OTA validation and sensor recovery stay responsive.
+    const uint32_t now = millis();
+    if (hasReported && now - lastReport < config::REPORT_INTERVAL_MS) return;
     const float distance = frame.grid4x4.computed.averageDistanceMm;
     if (!std::isfinite(distance)) return;
     hopperSensor.setAnalogInput(distance);
@@ -56,10 +61,13 @@ void ZigbeeTransport::publish(const SensorFrame& frame) {
             Serial.printf("Zigbee report to coordinator: %.2f mm (4x4 average)\n", distance);
         } else {
             Serial.println("Zigbee report failed (bound and direct)");
+            return;
         }
-        return;
+    } else {
+        Serial.printf("Zigbee report: %.2f mm (4x4 average)\n", distance);
     }
-    Serial.printf("Zigbee report: %.2f mm (4x4 average)\n", distance);
+    lastReport = now;
+    hasReported = true;
 }
 
 bool ZigbeeTransport::isConnected() { return Zigbee.connected(); }

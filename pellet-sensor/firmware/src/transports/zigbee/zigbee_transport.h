@@ -11,5 +11,7 @@ public:
     bool isConnected() override;
     void publish(const SensorFrame& frame) override;
 private:
+    bool hasReported = false;
+    uint32_t lastReport = 0;
     ZigbeeAnalogExtended hopperSensor{config::SENSOR_ENDPOINT};
 };
