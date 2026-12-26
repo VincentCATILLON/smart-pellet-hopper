@@ -100,7 +100,13 @@ Install the external converter, pair the sensor and check that `pellet_distance`
 
 ### Home Assistant
 
-[Install Pellet Hopper via HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration), restart Home Assistant and create a **Pellet Hopper** helper. Select your distance sensor and enter the interior dimensions in centimeters.
+With [HACS](https://www.hacs.xyz/docs/use/) installed, open Pellet Hopper in your Home Assistant instance.
+
+[![Open Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration)
+
+1. Confirm the repository if prompted, then select **Download** in HACS.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and select **Pellet Hopper**. Choose your distance sensor and enter the interior dimensions in centimeters.
 
 | Reading | Unit | Source |
 | --- | --- | --- |
