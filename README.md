@@ -4,43 +4,72 @@
 
 <h1 align="center">smart-pellet-hopper</h1>
 
+<p align="center"><em>Monitor your pellet hopper level directly from Home Assistant.</em></p>
+
 <p align="center">
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;sort=date&amp;label=&amp;color=007F86"></a>
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fhome-assistant%40"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fhome-assistant%40*&amp;sort=date&amp;label=&amp;color=0079A8"></a>
+  <a href="https://github.com/Koenkk/zigbee-herdsman-converters/pull/14276"><img alt="Zigbee2MQTT PR open" src="https://img.shields.io/badge/Zigbee2MQTT-PR%20open-F4A300?logo=zigbee2mqtt&amp;logoColor=white"></a>
 </p>
 
-Estimate how many liters of pellets are left in a hopper and track its fill level in Home Assistant. An ESP32-C6 reads a downward-facing VL53L5CX distance sensor, and Home Assistant converts the readings into volume using the dimensions of your hopper.
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#hardware">Hardware</a> ·
+  <a href="#software">Software</a> ·
+  <a href="#documentation">Documentation</a>
+</p>
+
+## Overview
+
+See how many liters of pellets are left and how full your hopper is, without opening the lid. If you already have a compatible distance sensor in Home Assistant, skip straight to [configuration](#home-assistant).
+
+- Measure the pellet level without touching the pellets.
+- Filter out brief changes while you refill the hopper.
+- Send readings over Zigbee and update the firmware over the air.
+- Print a three-piece enclosure for the sensor and controller.
 
 ## How it works
 
-```text
-VL53L5CX ──I²C──▶ ESP32-C6 ──Zigbee──▶ Zigbee2MQTT ──MQTT──▶ Home Assistant
-  8×8 distances          central 4×4 average                  liters and %
+```mermaid
+flowchart LR
+    A[VL53L5CX] -->|I²C| B[ESP32-C6]
+    B -->|Zigbee| C[Zigbee2MQTT]
+    C -->|MQTT| D[Home Assistant]
 ```
 
-The firmware acquires an 8×8 frame and averages the valid distances in its central 4×4 region. It samples every five seconds and sends the first valid average after startup. Further reports require a stable change for five minutes. Zigbee2MQTT exposes the reading as `pellet_distance`. The full frame is available over the serial port for diagnostics.
+The sensor looks down at the pellets. As the hopper empties, the measured distance increases. Home Assistant uses that distance and the hopper's dimensions to estimate how much fuel remains.
+
+## Getting started
+
+| Step | What to do |
+| --- | --- |
+| 01 · [Build](#hardware) | Print the enclosure, wire the boards and mount the sensor. |
+| 02 · [Flash](#firmware) | Install the firmware on the ESP32-C6 over USB. |
+| 03 · [Connect](#zigbee2mqtt) | Pair the device and check the distance reading. |
+| 04 · [Configure](#home-assistant) | Install the integration and enter your hopper measurements. |
 
 ## Hardware
 
-The enclosure holds an **ESP32-C6-Zero** and a **VL53L5CX** breakout board. The assembled case measures approximately **33.4 × 39.8 × 18.5 mm**.
+### Components
+
+| Component | Purpose | Quantity |
+| --- | --- | ---: |
+| ESP32-C6-Zero | Zigbee controller | 1 |
+| VL53L5CX breakout | Time-of-flight distance sensor | 1 |
+| Insulated 30 AWG wire | Power and I²C connections | 4 lengths |
+
+### Enclosure
 
 | Exploded view | Assembled view |
 | :---: | :---: |
 | [![Exploded enclosure showing the two boards and wiring](packages/hardware/preview-opened.jpeg)](packages/hardware/preview-opened.jpeg) | [![Assembled enclosure with the sensor opening and USB-C port](packages/hardware/preview-closed.jpeg)](packages/hardware/preview-closed.jpeg) |
 
-### 3D printing
+**Assembled size** · 33.4 × 39.8 × 18.5 mm
 
-Print one of each part. Import the STL files in millimeters.
+Print one of each part in millimeters. [Front cover](packages/hardware/front-wall.stl) · [Center frame](packages/hardware/body.stl) · [Rear cover](packages/hardware/back-wall.stl)
 
-| Part | 3D model | Download |
-| --- | --- | --- |
-| Front cover with sensor opening | [front-wall.stl](packages/hardware/front-wall.stl) | [Download front cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/front-wall.stl) |
-| Center frame | [body.stl](packages/hardware/body.stl) | [Download frame](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/body.stl) |
-| Rear cover | [back-wall.stl](packages/hardware/back-wall.stl) | [Download rear cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/back-wall.stl) |
-
-### Soldering
-
-The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Match the board labels to the table below. The I²C pins follow the [firmware configuration](packages/firmware/firmware/src/config/config.h).
+### Wiring
 
 | ESP32-C6-Zero | VL53L5CX breakout | Wire |
 | --- | --- | --- |
@@ -49,65 +78,66 @@ The diagram shows the **underside** with the rear cover removed and the USB-C po
 | GPIO1 | SDA | Blue |
 | GPIO2 | SCL | Green |
 
+<details>
+<summary>View soldering diagram</summary>
+
+Bottom view with the rear cover removed and the USB-C port on the right.
+
 <p align="center">
   <a href="packages/hardware/components-soldering.png"><img src="packages/hardware/components-soldering.png" width="520" alt="Solder-side wiring between the ESP32-C6-Zero and VL53L5CX breakout"></a>
 </p>
 
-## Hopper shapes in Home Assistant
+</details>
 
-The sensor measures the gap between the top of the hopper and the pellets near the center. Home Assistant subtracts that distance from the usable height, then uses the shape and dimensions you enter to estimate the remaining volume in liters and the percentage of total capacity.
+[Download the STL files and follow the assembly guide](packages/hardware/README.md)
 
-The shape matters because a narrow bottom holds fewer pellets per centimeter than a wide top. In a tapered hopper, pellets halfway up the walls can fill less than half the total volume. An uneven pile can also affect the estimate.
+## Software
 
-| Shape | Availability | Measurements |
-| :---: | --- | --- |
-| <img src="docs/hopper-pointed.svg" width="64" height="64" alt="Square top, pointed bottom"> | **Square top, pointed bottom** · Available in the setup wizard | Measure the inside width of the square opening. Measure both heights vertically, from the rim to the start of the slope and from there to the tip. |
+### Firmware
 
-Enter all three measurements in centimeters. The integration uses the same width and depth and assumes the four sloping sides meet at a point.
+The ESP32-C6 reports the first valid reading after startup. It then samples every five seconds and waits for a change of more than 10 mm to remain stable for five minutes before reporting again.
 
-Existing configurations with straight walls and a flat bottom still work. This shape is unavailable in the setup wizard.
+[USB installation and OTA updates](packages/firmware/README.md) · [Firmware releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=firmware)
 
-## Packages
+### Zigbee2MQTT
 
-| Package | Role | Release assets |
+Install the external converter, pair the sensor and check that `pellet_distance` appears in the device's **State** tab.
+
+[Pairing guide](packages/zigbee2mqtt/README.md) · [Download the converter](packages/zigbee2mqtt/smart-pellet-hopper.mjs)
+
+### Home Assistant
+
+[Install Pellet Hopper via HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration), restart Home Assistant and create a **Pellet Hopper** helper. Select your distance sensor and enter the interior dimensions in centimeters.
+
+| Reading | Unit | Source |
 | --- | --- | --- |
-| [`@smart-pellet-hopper/firmware`](packages/firmware/README.md) | Reads the VL53L5CX over I²C, filters short changes and reports distance over Zigbee. | Zigbee OTA image, application binary and OTA index |
-| [`@smart-pellet-hopper/zigbee2mqtt`](packages/zigbee2mqtt/README.md) | Names the device, binds its analog input and exposes `pellet_distance` as whole millimeters. | External converter module |
-| [`@smart-pellet-hopper/home-assistant`](packages/home-assistant/README.md) | Converts a distance entity into liters and fill percentage for a configured hopper. | ZIP containing `custom_components/pellet_hopper` |
+| Distance to pellets | mm | Zigbee2MQTT |
+| Fill level | % | Pellet Hopper helper |
+| Remaining volume | L | Pellet Hopper helper |
 
-Each software package has its own SemVer and changelog. The scoped names identify
-Git tags and [GitHub releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases).
-No npm account is needed.
+#### Supported hopper shapes
 
-## Getting started
+Home Assistant subtracts the measured gap from the usable height. It then calculates the volume below the pellet surface using the shape you select. A narrow bottom holds fewer pellets per centimeter than a wide top, so a hopper filled halfway up can contain less than half its capacity.
 
-1. Mount the VL53L5CX above the pellets, pointing down. Build and flash the firmware onto an ESP32-C6. [Firmware instructions](packages/firmware/README.md)
-2. Install the [external converter](packages/zigbee2mqtt/README.md). Pair the ESP32-C6 with Zigbee2MQTT and check that `pellet_distance` updates after the measured distance changes.
-3. Install [Pellet Hopper via HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration) in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](packages/home-assistant/README.md)
+| Shape | Type | Availability |
+| :---: | --- | --- |
+| <img src="docs/hopper-pointed.svg" width="64" height="64" alt="Square hopper with a pointed bottom"> | Square top, pointed bottom | Available in the setup wizard |
 
-## Development and releases
+**Missing your hopper shape?** [Open an issue](https://github.com/VincentCATILLON/smart-pellet-hopper/issues/new) with a sketch and the interior dimensions, or [follow the geometry guide](packages/home-assistant/README.md#extend-the-geometry) and submit a pull request to add support.
 
-Run commands from the repository root with Python 3.11+, Node.js and a
-C++17 compiler. Firmware builds also require the [Arduino toolchain](packages/firmware/README.md).
-Use the GitHub CLI authenticated with write access for publication.
+Existing flat-bottom configurations still work. An uneven pile can affect accuracy because the sensor measures near the center.
 
-```sh
-make versions
-make test
-make ota
-make package PACKAGE=home-assistant
-make release PACKAGE=home-assistant
-```
+[How to measure your hopper](packages/home-assistant/README.md#configure)
 
-Set `PACKAGE` to `firmware`, `home-assistant` or `zigbee2mqtt`.
-Update the package changelog and its version in `firmware/src/config/ota.h`,
-`custom_components/pellet_hopper/manifest.json` or `VERSION`, respectively,
-relative to the package directory. Increase the firmware OTA file version
-with every firmware release. Commit and push to main before publishing.
+## Documentation
 
-Packaging writes to `.build/releases/<package>/<version>/`. Publication
-runs locally, checks the package, creates an annotated tag such as
-`@smart-pellet-hopper/firmware@0.5.1` and uploads the assets with their
-SHA-256 checksums. No hosted runner or paid service is required.
-Select the release for the package you need. The repository-wide latest
-release can belong to a different package.
+| Guide | Topics |
+| --- | --- |
+| [Hardware](packages/hardware/README.md) | 3D models, soldering and assembly |
+| [Firmware](packages/firmware/README.md) | Flashing, filtering, OTA and diagnostics |
+| [Zigbee2MQTT](packages/zigbee2mqtt/README.md) | Converter installation and pairing |
+| [Home Assistant](packages/home-assistant/README.md) | Helper setup, measurements and volume calculations |
+
+## Contributing
+
+[Open an issue](https://github.com/VincentCATILLON/smart-pellet-hopper/issues) to report a problem or suggest a feature. See the [contributing guide](CONTRIBUTING.md) for build commands, tests and releases.
