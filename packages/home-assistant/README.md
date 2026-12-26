@@ -9,7 +9,15 @@ The original distance remains available on the source entity. Supported units ar
 
 ## Install with HACS
 
-[Add Pellet Hopper to HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration) or add https://github.com/VincentCATILLON/ha-pellet-hopper as a custom repository of type **Integration**. Download **Pellet Hopper**, restart Home Assistant and create a **Pellet Hopper** helper under **Settings → Devices & services → Helpers**.
+With [HACS](https://www.hacs.xyz/docs/use/) installed, open Pellet Hopper in your Home Assistant instance.
+
+[![Open Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration)
+
+1. Confirm the repository if prompted, then select **Download** in HACS.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and select **Pellet Hopper**.
+
+If the button does not open your instance, add `https://github.com/VincentCATILLON/ha-pellet-hopper` as a custom repository of type **Integration** in HACS.
 
 ## Manual installation
 
