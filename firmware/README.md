@@ -81,6 +81,11 @@ Zigbee2MQTT to refresh its endpoint descriptors. Keep its pairing.
    and confirm that pellet_distance changes again. Serial at 115200 baud
    also reports the running version and OTA verification result.
 
+Firmware 0.6.0 changes the Zigbee model ID from `HOPPER-TOF-DEV-V2` to
+`SMART-PELLET-HOPPER`. Update from an earlier release with the current
+converter, then replace it with [converter 0.1.1](../zigbee2mqtt/README.md)
+or later and interview the device again.
+
 The new application must rejoin Zigbee and process a sensor frame within
 120 seconds or it requests rollback. This checks local readiness, not MQTT
 delivery. A reset before confirmation also allows bootloader rollback.

@@ -20,7 +20,7 @@ constexpr uint16_t INVALID_DISTANCE = 0xFFFF;
 constexpr uint16_t SIMULATION_MIN_DISTANCE_MM = 50;
 constexpr uint16_t SIMULATION_MAX_DISTANCE_MM = 650;
 constexpr uint16_t SIMULATION_STEP_MM = 10;
-// Keep the model ID currently paired in Zigbee2MQTT.
+// Zigbee2MQTT matches the converter by this model ID.
 constexpr char MANUFACTURER[] = "VincentCATILLON";
 constexpr char MODEL[] = "SMART-PELLET-HOPPER";
 }
