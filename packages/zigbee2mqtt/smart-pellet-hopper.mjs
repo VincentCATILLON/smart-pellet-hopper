@@ -3,7 +3,7 @@ import {numeric} from 'zigbee-herdsman-converters/lib/modernExtend';
 export default {
     zigbeeModel: ['HOPPER-TOF-DEV-V2'],
     model: 'HOPPER-TOF-DEV-V2',
-    vendor: 'mock3t',
+    vendor: 'VincentCATILLON',
     description: 'Pellet hopper level sensor',
     ota: true,
     async configure(device, coordinatorEndpoint) {

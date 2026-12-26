@@ -6,8 +6,8 @@
       "type": "lldb",
       "request": "launch",
       "args": [],
-      "cwd": "${workspaceFolder}/pellet-sensor/tests",
-      "program": "${workspaceFolder}/pellet-sensor/tests/build/Debug/outDebug"
+      "cwd": "${workspaceFolder}/packages/firmware/tests",
+      "program": "${workspaceFolder}/packages/firmware/tests/build/Debug/outDebug"
     }
   ]
 }

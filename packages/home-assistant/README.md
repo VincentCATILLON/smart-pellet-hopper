@@ -9,9 +9,9 @@ The original distance remains available on the source entity. Supported units ar
 
 ## Install
 
-1. Copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
+1. Extract the release ZIP into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
 2. Restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration** and search for **Pellet Hopper**.
+3. Go to **Settings → Devices & services → Helpers → Create helper** and search for **Pellet Hopper**.
 
 ## Configure
 

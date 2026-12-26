@@ -1,4 +1,4 @@
-# Pellet Hopper Sensor
+# Smart Pellet Hopper
 
 Estimate how many liters of pellets are left in a hopper and track its fill level in Home Assistant. An ESP32-C6 reads a downward-facing VL53L5CX distance sensor, and Home Assistant converts the readings into volume using the dimensions of your hopper.
 
@@ -13,21 +13,23 @@ The firmware acquires an 8×8 frame and averages the valid distances in its cent
 
 Home Assistant reads the distance entity and estimates the pellet surface height from the hopper's usable height, with the sensor at the full level. It uses the cross-section at each height to calculate the remaining volume and expresses that volume as a percentage of capacity.
 
-## Repository layout
+## Packages
 
-### `pellet-sensor/`
+| Package | Role | Release assets |
+| --- | --- | --- |
+| [`@smart-pellet-hopper/firmware`](packages/firmware/README.md) | Reads the VL53L5CX over I²C, filters short changes and reports distance over Zigbee. | Zigbee OTA image, application binary and OTA index |
+| [`@smart-pellet-hopper/zigbee2mqtt`](packages/zigbee2mqtt/README.md) | Names the device, binds its analog input and exposes `pellet_distance` as whole millimeters. | External converter module |
+| [`@smart-pellet-hopper/home-assistant`](packages/home-assistant/README.md) | Converts a distance entity into liters and fill percentage for a configured hopper. | ZIP containing `custom_components/pellet_hopper` |
 
-The Arduino firmware handles sensor initialization, distance measurements, filtering of invalid zones, and Zigbee reporting. This folder contains the sketch, Makefile, and C++ tests. Run build, flash, and serial monitor commands from here. [Firmware setup and commands](pellet-sensor/README.md)
-
-### `home-assistant-integration/`
-
-The custom **Pellet Hopper** integration takes an existing Home Assistant distance entity as input. Select the entity and enter the hopper dimensions in the Home Assistant interface. The integration creates two sensors, **remaining volume** in liters and **fill level** in percent. It can also use a compatible distance entity from another source. [Integration installation and configuration](home-assistant-integration/README.md)
+Each package has its own SemVer and changelog. The scoped names identify
+Git tags and [GitHub releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases).
+No npm account is needed.
 
 ## Getting started
 
-1. Mount the VL53L5CX above the pellets, pointing down. Build and flash the firmware onto an ESP32-C6. [Firmware instructions](pellet-sensor/README.md)
-2. Pair the ESP32-C6 with Zigbee2MQTT and check that `pellet_distance` updates after the measured distance changes.
-3. Install **Pellet Hopper** in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](home-assistant-integration/README.md)
+1. Mount the VL53L5CX above the pellets, pointing down. Build and flash the firmware onto an ESP32-C6. [Firmware instructions](packages/firmware/README.md)
+2. Install the [external converter](packages/zigbee2mqtt/README.md). Pair the ESP32-C6 with Zigbee2MQTT and check that `pellet_distance` updates after the measured distance changes.
+3. Install **Pellet Hopper** in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](packages/home-assistant/README.md)
 
 ## Measurement and diagnostics
 
@@ -35,26 +37,29 @@ The supported hopper shape has a square straight section and a pointed bottom. A
 
 If the distance only changes after a manual refresh in Zigbee2MQTT, check the firmware's serial output for `Zigbee report failed` and inspect the `genAnalogInput` binding to the coordinator. The Home Assistant estimates update when the source distance entity receives a new value.
 
-## Zigbee2MQTT device definition
+## Development and releases
 
-The [external converter](zigbee2mqtt/mock3t-hopper.mjs) identifies
-`HOPPER-TOF-DEV-V2` as a mock3t pellet sensor and exposes `pellet_distance`
-in millimeters. In Zigbee2MQTT, open Settings → Dev console → External
-converters and save the file under its original name. Interview the device
-again to refresh the manufacturer and definition. The Info page should
-show external support. Firmware v3 and later report `mock3t` directly.
+Run commands from the repository root with Python 3.11+, Node.js and a
+C++17 compiler. Firmware builds also require the [Arduino toolchain](packages/firmware/README.md).
+Use the GitHub CLI authenticated with write access for publication.
 
-Endpoint 1 uses the following Zigbee clusters.
+```sh
+make versions
+make test
+make ota
+make package PACKAGE=home-assistant
+make release PACKAGE=home-assistant
+```
 
-| Cluster | Role | Data |
-| --- | --- | --- |
-| genBasic | Server | Manufacturer, model, DC power, hardware revision, firmware build ID and build date (YYYYMMDD) |
-| genIdentify | Server | Standard identification cluster |
-| genAnalogInput | Server | presentValue in mm, averaged over valid central 4×4 zones |
-| genOta | Client | Firmware update queries |
+Set `PACKAGE` to `firmware`, `home-assistant` or `zigbee2mqtt`.
+Update the package changelog and its version in `firmware/src/config/ota.h`,
+`custom_components/pellet_hopper/manifest.json` or `VERSION`, respectively,
+relative to the package directory. Increase the firmware OTA file version
+with every firmware release. Commit and push to main before publishing.
 
-The converter binds the analog input to the coordinator. It publishes
-`pellet_distance` as whole millimeters using `Math.floor` and supports manual
-reads. Zigbee2MQTT provides `linkquality` from received packets. Its OTA
-status is separate from the firmware build ID. No battery, tank dimensions
-or fill percentage are reported by the sensor.
+Packaging writes to `.build/releases/<package>/<version>/`. Publication
+runs locally, checks the package, creates an annotated tag such as
+`@smart-pellet-hopper/firmware@0.5.1` and uploads the assets with their
+SHA-256 checksums. No hosted runner or paid service is required.
+Select the release for the package you need. The repository-wide latest
+release can belong to a different package.
