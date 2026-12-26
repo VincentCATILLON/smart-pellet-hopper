@@ -7,9 +7,13 @@ Pellet Hopper uses an existing distance sensor to estimate how much fuel is left
 
 The original distance remains available on the source entity. Supported units are `mm`, `cm`, `m`, `in`, and `ft`.
 
-## Install
+## Install with HACS
 
-1. Extract the release ZIP into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
+[Add Pellet Hopper to HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration) or add https://github.com/VincentCATILLON/ha-pellet-hopper as a custom repository of type **Integration**. Download **Pellet Hopper**, restart Home Assistant and create a **Pellet Hopper** helper under **Settings → Devices & services → Helpers**.
+
+## Manual installation
+
+1. Extract the [integration ZIP](https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=home-assistant) into `/config/` or copy the [`custom_components/pellet_hopper`](custom_components/pellet_hopper) folder to `/config/custom_components/pellet_hopper` on your Home Assistant instance.
 2. Restart Home Assistant.
 3. Go to **Settings → Devices & services → Helpers → Create helper** and search for **Pellet Hopper**.
 
@@ -40,3 +44,5 @@ When adding a member to `HopperShape`, provide its volume calculation in the `ma
 ```sh
 python -m mypy --strict --follow-imports=skip custom_components/pellet_hopper/geometry.py
 ```
+
+Source and development live in [Smart Pellet Hopper](https://github.com/VincentCATILLON/smart-pellet-hopper/tree/main/packages/home-assistant).

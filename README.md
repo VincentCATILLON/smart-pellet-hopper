@@ -48,7 +48,7 @@ No npm account is needed.
 
 1. Mount the VL53L5CX above the pellets, pointing down. Build and flash the firmware onto an ESP32-C6. [Firmware instructions](packages/firmware/README.md)
 2. Install the [external converter](packages/zigbee2mqtt/README.md). Pair the ESP32-C6 with Zigbee2MQTT and check that `pellet_distance` updates after the measured distance changes.
-3. Install **Pellet Hopper** in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](packages/home-assistant/README.md)
+3. Install [Pellet Hopper via HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration) in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](packages/home-assistant/README.md)
 
 ## Measurement and diagnostics
 

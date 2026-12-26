@@ -75,6 +75,8 @@ def ha_assets(folder, output, version):
     component = folder / "custom_components/pellet_hopper"
     archive = output / f"pellet-hopper-{version}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+        if (folder / "LICENSE").is_file():
+            z.write(folder / "LICENSE", "custom_components/pellet_hopper/LICENSE")
         for path in sorted(component.rglob("*")):
             if path.is_file() and path.suffix in {".py", ".json", ".png"} and not path.is_symlink():
                 z.write(path, path.relative_to(folder))

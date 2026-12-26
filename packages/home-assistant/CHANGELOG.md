@@ -1,5 +1,9 @@
 # Home Assistant
 
+## 0.3.4
+
+Add HACS distribution metadata, local hopper icons and installation instructions.
+
 ## 0.3.3
 
 Filter remaining volume changes below 0.4 L or 1% of capacity, whichever is smaller. Empty and full readings update immediately.
