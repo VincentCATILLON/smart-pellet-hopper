@@ -5,9 +5,9 @@
 <h1 align="center">smart-pellet-hopper</h1>
 
 <p align="center">
-  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;display_name=release&amp;label=Firmware&amp;color=007F86"></a>
-  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fhome-assistant%40"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fhome-assistant%40*&amp;display_name=release&amp;label=Home%20Assistant&amp;color=0079A8"></a>
-  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fzigbee2mqtt%40"><img alt="Zigbee2MQTT release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fzigbee2mqtt%40*&amp;display_name=release&amp;label=Zigbee2MQTT&amp;color=B56400"></a>
+  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;sort=date&amp;label=&amp;color=007F86"></a>
+  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fhome-assistant%40"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fhome-assistant%40*&amp;sort=date&amp;label=&amp;color=0079A8"></a>
+  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fzigbee2mqtt%40"><img alt="Zigbee2MQTT release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fzigbee2mqtt%40*&amp;sort=date&amp;label=&amp;color=B56400"></a>
 </p>
 
 Estimate how many liters of pellets are left in a hopper and track its fill level in Home Assistant. An ESP32-C6 reads a downward-facing VL53L5CX distance sensor, and Home Assistant converts the readings into volume using the dimensions of your hopper.
