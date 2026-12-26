@@ -4,7 +4,8 @@
 
 <h1 align="center">Smart pellet hopper</h1>
 
-<p align="center"><em>Monitor your pellet hopper level directly from Home Assistant.</em></p>
+<p align="center"><em>
+Measure the distance to the pellet surface inside your hopper using a ToF sensor.</em></p>
 
 <p align="center">
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;sort=date&amp;label=&amp;color=007F86"></a>
