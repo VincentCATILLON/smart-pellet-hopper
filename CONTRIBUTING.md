@@ -4,7 +4,7 @@ Each software package has its own SemVer and changelog. The scoped names identif
 Git tags and [GitHub releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases).
 No npm account is needed.
 
-For Home Assistant changes, tests and releases, use [ha-pellet-hopper](https://github.com/VincentCATILLON/ha-pellet-hopper#development-and-releases).
+For Home Assistant changes, tests and releases, use [ha-smart-pellet-hopper](https://github.com/VincentCATILLON/ha-smart-pellet-hopper#development-and-releases).
 
 ## Development and releases
 

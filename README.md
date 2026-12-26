@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;sort=date&amp;label=&amp;color=007F86"></a>
-  <a href="https://github.com/VincentCATILLON/ha-pellet-hopper/releases/latest"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/ha-pellet-hopper?label=Home%20Assistant&amp;color=0079A8"></a>
+  <a href="https://github.com/VincentCATILLON/ha-smart-pellet-hopper/releases/latest"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/ha-smart-pellet-hopper?label=Home%20Assistant&amp;color=0079A8"></a>
   <a href="https://github.com/Koenkk/zigbee-herdsman-converters/pull/14276"><img alt="Zigbee2MQTT PR open" src="https://img.shields.io/badge/Zigbee2MQTT-PR%20open-F4A300?logo=zigbee2mqtt&amp;logoColor=white"></a>
 </p>
 
@@ -100,9 +100,9 @@ Install the external converter, pair the sensor and check that `pellet_distance`
 
 ### Home Assistant
 
-[Pellet Hopper](https://github.com/VincentCATILLON/ha-pellet-hopper) converts the distance reading into liters and fill percentage. The integration has its own repository for [installation and setup](https://github.com/VincentCATILLON/ha-pellet-hopper#install-with-hacs), [supported hopper shapes](https://github.com/VincentCATILLON/ha-pellet-hopper#supported-hopper-shapes), [releases](https://github.com/VincentCATILLON/ha-pellet-hopper/releases) and [issues](https://github.com/VincentCATILLON/ha-pellet-hopper/issues).
+[Smart Pellet Hopper](https://github.com/VincentCATILLON/ha-smart-pellet-hopper) converts the distance reading into liters and fill percentage. The integration has its own repository for [installation and setup](https://github.com/VincentCATILLON/ha-smart-pellet-hopper#install-with-hacs), [supported hopper shapes](https://github.com/VincentCATILLON/ha-smart-pellet-hopper#supported-hopper-shapes), [releases](https://github.com/VincentCATILLON/ha-smart-pellet-hopper/releases) and [issues](https://github.com/VincentCATILLON/ha-smart-pellet-hopper/issues).
 
-[![Open Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration)
+[![Open Smart Pellet Hopper in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-smart-pellet-hopper&category=integration)
 
 ## Documentation
 
@@ -111,7 +111,7 @@ Install the external converter, pair the sensor and check that `pellet_distance`
 | [Hardware](hardware/README.md) | 3D models, soldering and assembly |
 | [Firmware](firmware/README.md) | Flashing, filtering, OTA and diagnostics |
 | [Zigbee2MQTT](zigbee2mqtt/README.md) | Converter installation and pairing |
-| [Home Assistant](https://github.com/VincentCATILLON/ha-pellet-hopper) | Helper setup, measurements and volume calculations |
+| [Home Assistant](https://github.com/VincentCATILLON/ha-smart-pellet-hopper) | Helper setup, measurements and volume calculations |
 
 ## Contributing
 
