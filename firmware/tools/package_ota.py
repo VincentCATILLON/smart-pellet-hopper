@@ -29,7 +29,7 @@ def package(binary, output):
         raise ValueError("Invalid version")
     payload = struct.pack("<HI", 0, len(app)) + app
     header = struct.pack("<I5HIH32sI", 0x0BEEF11E, 0x0100, 56, 0, manufacturer,
-                         kind, version, 2, b"HOPPER-TOF-DEV-V2", 56 + len(payload))
+                         kind, version, 2, b"SMART-PELLET-HOPPER", 56 + len(payload))
     image = header + payload
     output.mkdir(parents=True, exist_ok=True)
     file = output / f"hopper-v{release}.zigbee"

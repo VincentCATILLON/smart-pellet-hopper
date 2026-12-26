@@ -1,6 +1,6 @@
 # Zigbee2MQTT converter
 
-The [external converter](smart-pellet-hopper.mjs) matches `HOPPER-TOF-DEV-V2`
+The [external converter](smart-pellet-hopper.mjs) matches `SMART-PELLET-HOPPER`
 by model, including units with the legacy manufacturer name. The vendor
 shown in the converter is VincentCATILLON. Firmware 0.5.1 and later
 reports the same manufacturer in the Basic cluster.

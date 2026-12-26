@@ -22,5 +22,5 @@ constexpr uint16_t SIMULATION_MAX_DISTANCE_MM = 650;
 constexpr uint16_t SIMULATION_STEP_MM = 10;
 // Keep the model ID currently paired in Zigbee2MQTT.
 constexpr char MANUFACTURER[] = "VincentCATILLON";
-constexpr char MODEL[] = "HOPPER-TOF-DEV-V2";
+constexpr char MODEL[] = "SMART-PELLET-HOPPER";
 }
