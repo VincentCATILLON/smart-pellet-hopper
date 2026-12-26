@@ -2,7 +2,7 @@
   <img src="docs/smart-pellet-hopper.png" width="100%" alt="An ESP32-C6 measures the pellet level in a hopper and sends it to Home Assistant over Zigbee.">
 </p>
 
-<h1 align="center">smart-pellet-hopper</h1>
+<h1 align="center">Smart pellet hopper</h1>
 
 <p align="center"><em>Monitor your pellet hopper level directly from Home Assistant.</em></p>
 
