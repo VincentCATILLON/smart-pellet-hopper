@@ -27,7 +27,7 @@ The port command selects the first matching USB modem on macOS. If multiple devi
 | `make flash PORT=/dev/cu.usbmodem2101`   | Build and flash the firmware over the specified port      |
 | `make monitor PORT=/dev/cu.usbmodem2101` | Read measurements and Zigbee reports over the serial port |
 
-Set `PORT` to the port shown by `make ports`. The [Home Assistant integration](../home-assistant/README.md) uses the reported distance to estimate the remaining volume and fill percentage.
+Set `PORT` to the port shown by `make ports`. The [Home Assistant integration](https://github.com/VincentCATILLON/ha-pellet-hopper) uses the reported distance to estimate the remaining volume and fill percentage.
 
 ## Distance reporting
 

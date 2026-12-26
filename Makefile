@@ -2,7 +2,6 @@
 
 test:
 	$(MAKE) -C packages/firmware test
-	python3 -B -m unittest discover -s packages/home-assistant/tests
 	node --check packages/zigbee2mqtt/smart-pellet-hopper.mjs
 	python3 -B tools/release.py versions
 

@@ -4,6 +4,8 @@ Each software package has its own SemVer and changelog. The scoped names identif
 Git tags and [GitHub releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases).
 No npm account is needed.
 
+For Home Assistant changes, tests and releases, use [ha-pellet-hopper](https://github.com/VincentCATILLON/ha-pellet-hopper#development-and-releases).
+
 ## Development and releases
 
 Run commands from the repository root with Python 3.11+, Node.js and a
@@ -14,13 +16,12 @@ Use the GitHub CLI authenticated with write access for publication.
 make versions
 make test
 make ota
-make package PACKAGE=home-assistant
-make release PACKAGE=home-assistant
+make package PACKAGE=zigbee2mqtt
+make release PACKAGE=zigbee2mqtt
 ```
 
-Set `PACKAGE` to `firmware`, `home-assistant` or `zigbee2mqtt`.
-Update the package changelog and its version in `firmware/src/config/ota.h`,
-`custom_components/pellet_hopper/manifest.json` or `VERSION`, respectively,
+Set `PACKAGE` to `firmware` or `zigbee2mqtt`.
+Update the package changelog and its version in `firmware/src/config/ota.h` or `VERSION`, respectively,
 relative to the package directory. Increase the firmware OTA file version
 with every firmware release. Commit and push to main before publishing.
 

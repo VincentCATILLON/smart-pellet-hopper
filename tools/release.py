@@ -7,14 +7,12 @@ import re
 import shutil
 import struct
 import subprocess
-import zipfile
 
-PACKAGES = ("firmware", "home-assistant", "zigbee2mqtt")
+PACKAGES = ("firmware", "zigbee2mqtt")
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "VincentCATILLON/smart-pellet-hopper"
 INSTALL = {
     "firmware": "Choose the .zigbee file in Zigbee2MQTT → OTA → Custom firmware. The .bin is an application image for the existing ESP32-C6 partition layout.",
-    "home-assistant": "Extract the ZIP into /config/, restart Home Assistant and open Settings → Devices & services → Helpers.",
     "zigbee2mqtt": "Save the .mjs file under Settings → Dev console → External converters. Replace any existing converter for this model, then interview the device.",
 }
 
@@ -32,8 +30,6 @@ def metadata(package):
     if package == "firmware":
         config = (folder / "firmware/src/config/ota.h").read_text()
         version = re.search(r'char VERSION\[\] = "([^"]+)"', config)[1]
-    elif package == "home-assistant":
-        version = json.loads((folder / "custom_components/pellet_hopper/manifest.json").read_text())["version"]
     else:
         version = (folder / "VERSION").read_text().strip()
     if not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", version):
@@ -71,21 +67,6 @@ def firmware_assets(image, output, version, number):
     return [ota, binary, index]
 
 
-def ha_assets(folder, output, version):
-    component = folder / "custom_components/pellet_hopper"
-    archive = output / f"pellet-hopper-{version}.zip"
-    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
-        if (folder / "LICENSE").is_file():
-            z.write(folder / "LICENSE", "custom_components/pellet_hopper/LICENSE")
-        for path in sorted(component.rglob("*")):
-            if path.is_file() and path.suffix in {".py", ".json", ".png"} and not path.is_symlink():
-                z.write(path, path.relative_to(folder))
-    with zipfile.ZipFile(archive) as z:
-        if z.testzip() or json.loads(z.read("custom_components/pellet_hopper/manifest.json"))["version"] != version:
-            raise ValueError("Invalid Home Assistant archive")
-    return [archive]
-
-
 def build(package, folder, version):
     output = output_dir(package, version)
     if package == "firmware":
@@ -93,9 +74,6 @@ def build(package, folder, version):
         config = (folder / "firmware/src/config/ota.h").read_text()
         number = int(re.search(r"FILE_VERSION = (\d+);", config)[1])
         return firmware_assets(folder / f".build/ota/hopper-v{version}.zigbee", output, version, number)
-    if package == "home-assistant":
-        run("python3", "-B", "-m", "unittest", "discover", "-s", folder / "tests")
-        return ha_assets(folder, output, version)
     module = folder / "smart-pellet-hopper.mjs"
     run("node", "--check", module)
     return [Path(shutil.copyfile(module, output / module.name))]
