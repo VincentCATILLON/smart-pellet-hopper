@@ -20,8 +20,6 @@ VL53L5CX ──I²C──▶ ESP32-C6 ──Zigbee──▶ Zigbee2MQTT ──MQ
 
 The firmware acquires an 8×8 frame and averages the valid distances in its central 4×4 region. It samples every five seconds and sends the first valid average after startup. Further reports require a stable change for five minutes. Zigbee2MQTT exposes the reading as `pellet_distance`. The full frame is available over the serial port for diagnostics.
 
-Home Assistant reads the distance entity and estimates the pellet surface height from the hopper's usable height, with the sensor at the full level. It uses the cross-section at each height to calculate the remaining volume and expresses that volume as a percentage of capacity.
-
 ## Hardware
 
 The enclosure holds an **ESP32-C6-Zero** and a **VL53L5CX** breakout board. The assembled case measures approximately **33.4 × 39.8 × 18.5 mm**.
@@ -57,6 +55,10 @@ The diagram shows the **underside** with the rear cover removed and the USB-C po
 
 ## Hopper shapes in Home Assistant
 
+The sensor measures the gap between the top of the hopper and the pellets near the center. Home Assistant subtracts that distance from the usable height, then uses the shape and dimensions you enter to estimate the remaining volume in liters and the percentage of total capacity.
+
+The shape matters because a narrow bottom holds fewer pellets per centimeter than a wide top. In a tapered hopper, pellets halfway up the walls can fill less than half the total volume. An uneven pile can also affect the estimate.
+
 | Shape | Availability | Measurements |
 | :---: | --- | --- |
 | <img src="docs/hopper-pointed.svg" width="64" height="64" alt="Square top, pointed bottom"> | **Square top, pointed bottom** · Available in the setup wizard | Measure the inside width of the square opening. Measure both heights vertically, from the rim to the start of the slope and from there to the tip. |
@@ -82,12 +84,6 @@ No npm account is needed.
 1. Mount the VL53L5CX above the pellets, pointing down. Build and flash the firmware onto an ESP32-C6. [Firmware instructions](packages/firmware/README.md)
 2. Install the [external converter](packages/zigbee2mqtt/README.md). Pair the ESP32-C6 with Zigbee2MQTT and check that `pellet_distance` updates after the measured distance changes.
 3. Install [Pellet Hopper via HACS](https://my.home-assistant.io/redirect/hacs_repository/?owner=VincentCATILLON&repository=ha-pellet-hopper&category=integration) in Home Assistant, select the distance entity, and enter the hopper's interior dimensions. [Integration instructions](packages/home-assistant/README.md)
-
-## Measurement and diagnostics
-
-The supported hopper shape has a square straight section and a pointed bottom. A wider upper section holds more pellets per centimeter of height, so half the height can represent less than half the capacity. The estimate uses the distance near the center of the hopper, and uneven piles can affect its accuracy.
-
-If the distance only changes after a manual refresh in Zigbee2MQTT, check the firmware's serial output for `Zigbee report failed` and inspect the `genAnalogInput` binding to the coordinator. The Home Assistant estimates update when the source distance entity receives a new value.
 
 ## Development and releases
 

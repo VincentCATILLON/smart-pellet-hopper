@@ -86,3 +86,7 @@ The new application must rejoin Zigbee and process a sensor frame within
 delivery. A reset before confirmation also allows bootloader rollback.
 Use only trusted images. The SHA-512 digest in the index and ESP image
 validation do not authenticate the publisher. Keep USB available for recovery.
+
+## Troubleshooting Zigbee reports
+
+If the distance only changes after a manual refresh in Zigbee2MQTT, check the serial output for `Zigbee report failed` and verify that the device's `genAnalogInput` cluster is bound to the coordinator.
