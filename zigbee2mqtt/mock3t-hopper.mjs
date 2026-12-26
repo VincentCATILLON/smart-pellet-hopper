@@ -7,7 +7,7 @@ export default {
     description: 'Pellet hopper level sensor',
     ota: true,
     async configure(device, coordinatorEndpoint) {
-        // The firmware sends a report every five minutes, even for a steady level.
+        // The firmware reports confirmed changes after five minutes of stability.
         await device.getEndpoint(1).bind('genAnalogInput', coordinatorEndpoint);
     },
     extend: [

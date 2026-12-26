@@ -29,6 +29,22 @@ The port command selects the first matching USB modem on macOS. If multiple devi
 
 Set `PORT` to the port shown by `make ports`. The [Home Assistant integration](../home-assistant-integration/README.md) uses the reported distance to estimate the remaining volume and fill percentage.
 
+## Distance reporting
+
+The first valid reading after boot is reported immediately. Every five
+seconds the firmware checks the central average locally. It ignores changes
+up to and including 10 mm relative to the last confirmed distance, so slow
+consumption accumulates. A larger change starts a five-minute timer.
+
+The whole-millimeter range across the window must stay within 10 mm.
+A larger movement starts a fresh window. Returning to the previous level,
+an invalid frame, a long sampling gap or a reconnect cancels the pending
+change. After five stable minutes the sensor reports the window average
+once. USB diagnostics continue to show unfiltered readings.
+
+This filters short lid openings. A lid held steady for five minutes or
+open at startup can still be interpreted as a real level change.
+
 ## Reset Zigbee pairing
 
 Enable joining in Zigbee2MQTT. After the sensor is ready, hold BOOT for

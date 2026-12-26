@@ -24,6 +24,8 @@ CXX ?= c++
 test:
 	python3 -B -m unittest discover -s tests -p "test_*.py"
 	mkdir -p .build
+	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/debounce_test.cpp -o .build/debounce_test
+	.build/debounce_test
 	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/grid_test.cpp firmware/src/processing/grid_processor.cpp firmware/src/processing/volume_calculator.cpp -o .build/grid_test
 	.build/grid_test
 	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/volume_test.cpp firmware/src/processing/volume_calculator.cpp -o .build/volume_test
