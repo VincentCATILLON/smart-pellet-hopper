@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Square hopper with a pointed bottom</title>
+  <g stroke="#136984" stroke-width="1.8" stroke-linejoin="round">
+    <path fill="#8fe7ef" d="M6 14 32 4l26 10v22L32 60 6 36Z"/>
+    <path fill="#104761" d="M6 14 32 4l26 10-26 10Z"/>
+    <path fill="#30bed2" d="M32 24 58 14v22L32 46Z"/>
+    <path fill="#56d4e4" d="m6 36 26 10v14Z"/>
+    <path fill="#1494ae" d="M58 36 32 46v14Z"/>
+  </g>
+  <path fill="none" stroke="#dcfcff" stroke-width="2" stroke-linecap="round" d="m11 20 16 6"/>
+</svg>

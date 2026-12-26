@@ -7,7 +7,6 @@
 <p align="center">
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Ffirmware%40"><img alt="Firmware release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Ffirmware%40*&amp;sort=date&amp;label=&amp;color=007F86"></a>
   <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fhome-assistant%40"><img alt="Home Assistant release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fhome-assistant%40*&amp;sort=date&amp;label=&amp;color=0079A8"></a>
-  <a href="https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=%40smart-pellet-hopper%2Fzigbee2mqtt%40"><img alt="Zigbee2MQTT release" src="https://img.shields.io/github/v/release/VincentCATILLON/smart-pellet-hopper?filter=%40smart-pellet-hopper%2Fzigbee2mqtt%40*&amp;sort=date&amp;label=&amp;color=B56400"></a>
 </p>
 
 Estimate how many liters of pellets are left in a hopper and track its fill level in Home Assistant. An ESP32-C6 reads a downward-facing VL53L5CX distance sensor, and Home Assistant converts the readings into volume using the dimensions of your hopper.
@@ -22,6 +21,16 @@ VL53L5CX ──I²C──▶ ESP32-C6 ──Zigbee──▶ Zigbee2MQTT ──MQ
 The firmware acquires an 8×8 frame and averages the valid distances in its central 4×4 region. It samples every five seconds and sends the first valid average after startup. Further reports require a stable change for five minutes. Zigbee2MQTT exposes the reading as `pellet_distance`. The full frame is available over the serial port for diagnostics.
 
 Home Assistant reads the distance entity and estimates the pellet surface height from the hopper's usable height, with the sensor at the full level. It uses the cross-section at each height to calculate the remaining volume and expresses that volume as a percentage of capacity.
+
+## Hopper shapes in Home Assistant
+
+| Shape | Availability | Measurements |
+| :---: | --- | --- |
+| <img src="docs/hopper-pointed.svg" width="64" height="64" alt="Square top, pointed bottom"> | **Square top, pointed bottom** · Available in the setup wizard | Measure the inside width of the square opening. Measure both heights vertically, from the rim to the start of the slope and from there to the tip. |
+
+Enter all three measurements in centimeters. The integration uses the same width and depth and assumes the four sloping sides meet at a point.
+
+Existing configurations with straight walls and a flat bottom still work. This shape is unavailable in the setup wizard.
 
 ## Packages
 
