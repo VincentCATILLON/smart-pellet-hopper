@@ -22,6 +22,39 @@ The firmware acquires an 8×8 frame and averages the valid distances in its cent
 
 Home Assistant reads the distance entity and estimates the pellet surface height from the hopper's usable height, with the sensor at the full level. It uses the cross-section at each height to calculate the remaining volume and expresses that volume as a percentage of capacity.
 
+## Hardware
+
+The enclosure holds an **ESP32-C6-Zero** and a **VL53L5CX** breakout board. The assembled case measures approximately **33.4 × 39.8 × 18.5 mm**.
+
+| Exploded view | Assembled view |
+| :---: | :---: |
+| [![Exploded enclosure showing the two boards and wiring](packages/hardware/preview-opened.jpeg)](packages/hardware/preview-opened.jpeg) | [![Assembled enclosure with the sensor opening and USB-C port](packages/hardware/preview-closed.jpeg)](packages/hardware/preview-closed.jpeg) |
+
+### 3D printing
+
+Print one of each part. Import the STL files in millimeters.
+
+| Part | 3D model | Download |
+| --- | --- | --- |
+| Front cover with sensor opening | [front-wall.stl](packages/hardware/front-wall.stl) | [Download front cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/front-wall.stl) |
+| Center frame | [body.stl](packages/hardware/body.stl) | [Download frame](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/body.stl) |
+| Rear cover | [back-wall.stl](packages/hardware/back-wall.stl) | [Download rear cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/back-wall.stl) |
+
+### Soldering
+
+The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Match the board labels to the table below. The I²C pins follow the [firmware configuration](packages/firmware/firmware/src/config/config.h).
+
+| ESP32-C6-Zero | VL53L5CX breakout | Wire |
+| --- | --- | --- |
+| 3V3 | VIN | Red |
+| GND | GND | Black |
+| GPIO1 | SDA | Blue |
+| GPIO2 | SCL | Green |
+
+<p align="center">
+  <a href="packages/hardware/components-soldering.png"><img src="packages/hardware/components-soldering.png" width="520" alt="Solder-side wiring between the ESP32-C6-Zero and VL53L5CX breakout"></a>
+</p>
+
 ## Hopper shapes in Home Assistant
 
 | Shape | Availability | Measurements |
@@ -40,7 +73,7 @@ Existing configurations with straight walls and a flat bottom still work. This s
 | [`@smart-pellet-hopper/zigbee2mqtt`](packages/zigbee2mqtt/README.md) | Names the device, binds its analog input and exposes `pellet_distance` as whole millimeters. | External converter module |
 | [`@smart-pellet-hopper/home-assistant`](packages/home-assistant/README.md) | Converts a distance entity into liters and fill percentage for a configured hopper. | ZIP containing `custom_components/pellet_hopper` |
 
-Each package has its own SemVer and changelog. The scoped names identify
+Each software package has its own SemVer and changelog. The scoped names identify
 Git tags and [GitHub releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases).
 No npm account is needed.
 
