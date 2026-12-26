@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <title>ESP32-C6-Zero and VL53L5CX · solder side</title>
+  <desc>Connect SDA to GPIO1, SCL to GPIO2, GND to GND and VIN to 3V3. USB-C faces right.</desc>
+  <g fill="#132f42" stroke="#698fa5" stroke-width="2">
+    <rect x="51" y="12" width="495" height="106" rx="14"/>
+    <rect x="10" y="259" width="602" height="150" rx="14"/>
+    <rect x="590" y="291" width="42" height="84" rx="7" fill="#435a6b"/>
+  </g>
+  <g fill="white" text-anchor="middle" font-family="Arial,sans-serif" font-size="16">
+    <g font-size="21" font-weight="bold">
+      <text x="298" y="48">VL53L5CX</text>
+      <text x="310" y="306">ESP32-C6-Zero</text>
+    </g>
+    <text transform="translate(605 333) rotate(90)">USB-C</text>
+    <g fill="#b4c6d3">
+      <text x="94" y="90">LPn</text><text x="176" y="90">INT</text>
+      <text x="45" y="382">IO5</text><text x="111" y="382">IO4</text><text x="177" y="382">IO3</text>
+      <text x="375" y="382">IO0</text><text x="573" y="382">5V</text>
+    </g>
+    <g font-weight="bold">
+      <text x="258" y="90">SDA</text><text x="340" y="90">SCL</text>
+      <text x="422" y="90">GND</text><text x="504" y="90">VIN</text>
+      <text x="243" y="382">GPIO2</text><text x="309" y="382">GPIO1</text>
+      <text x="441" y="382">3V3</text><text x="507" y="382">GND</text>
+    </g>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#fff" stroke-width="12">
+      <path d="M340 110V218H243V344 M504 110V218H441V344"/>
+    </g>
+    <path stroke="#159653" stroke-width="7" d="M340 110V218H243V344"/>
+    <path stroke="#df3535" stroke-width="7" d="M504 110V218H441V344"/>
+    <path stroke="#fff" stroke-width="12" d="M258 110V166H309V344 M422 110V166H507V344"/>
+    <path stroke="#2676e5" stroke-width="7" d="M258 110V166H309V344"/>
+    <path stroke="#15191d" stroke-width="7" d="M422 110V166H507V344"/>
+  </g>
+  <g stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+    <g fill="#2676e5"><circle cx="258" cy="110" r="9"/><circle cx="309" cy="344" r="9"/></g>
+    <g fill="#159653"><circle cx="340" cy="110" r="9"/><circle cx="243" cy="344" r="9"/></g>
+    <g fill="#15191d"><circle cx="422" cy="110" r="9"/><circle cx="507" cy="344" r="9"/></g>
+    <g fill="#df3535"><circle cx="504" cy="110" r="9"/><circle cx="441" cy="344" r="9"/></g>
+  </g>
+</svg>

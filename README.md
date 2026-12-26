@@ -63,7 +63,7 @@ The sensor looks down at the pellets. As the hopper empties, the measured distan
 
 | Exploded view | Assembled view |
 | :---: | :---: |
-| [![Exploded enclosure showing the two boards and wiring](packages/hardware/preview-opened.jpeg)](packages/hardware/preview-opened.jpeg) | [![Assembled enclosure with the sensor opening and USB-C port](packages/hardware/preview-closed.jpeg)](packages/hardware/preview-closed.jpeg) |
+| [![Exploded enclosure showing the two boards and wiring](packages/hardware/preview-opened.png)](packages/hardware/preview-opened.png) | [![Assembled enclosure with the sensor opening and USB-C port](packages/hardware/preview-closed.png)](packages/hardware/preview-closed.png) |
 
 **Assembled size** · 33.4 × 39.8 × 18.5 mm
 
@@ -71,20 +71,13 @@ Print one of each part in millimeters. [Front cover](packages/hardware/front-wal
 
 ### Wiring
 
-| ESP32-C6-Zero | VL53L5CX breakout | Wire |
-| --- | --- | --- |
-| 3V3 | VIN | Red |
-| GND | GND | Black |
-| GPIO1 | SDA | Blue |
-| GPIO2 | SCL | Green |
-
 <details>
 <summary>View soldering diagram</summary>
 
-Bottom view with the rear cover removed and the USB-C port on the right.
+Bottom view with the rear cover removed and the USB-C port on the right. Select the diagram for the original soldering layout.
 
 <p align="center">
-  <a href="packages/hardware/components-soldering.png"><img src="packages/hardware/components-soldering.png" width="520" alt="Solder-side wiring between the ESP32-C6-Zero and VL53L5CX breakout"></a>
+  <a href="packages/hardware/components-soldering.png"><img src="packages/hardware/wiring.svg" width="520" alt="ESP32-C6-Zero to VL53L5CX wiring: 3V3 to VIN, GND to GND, GPIO1 to SDA, GPIO2 to SCL"></a>
 </p>
 
 </details>

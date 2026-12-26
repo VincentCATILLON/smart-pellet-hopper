@@ -4,7 +4,7 @@ The enclosure holds an **ESP32-C6-Zero** and a **VL53L5CX** breakout board. The 
 
 | Exploded view | Assembled view |
 | :---: | :---: |
-| [![Exploded enclosure showing the two boards and wiring](preview-opened.jpeg)](preview-opened.jpeg) | [![Assembled enclosure with the sensor opening and USB-C port](preview-closed.jpeg)](preview-closed.jpeg) |
+| [![Exploded enclosure showing the two boards and wiring](preview-opened.png)](preview-opened.png) | [![Assembled enclosure with the sensor opening and USB-C port](preview-closed.png)](preview-closed.png) |
 
 ### 3D printing
 
@@ -18,17 +18,10 @@ Print one of each part. Import the STL files in millimeters.
 
 ### Soldering
 
-The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Match the board labels to the table below. The I²C pins follow the [firmware configuration](../firmware/firmware/src/config/config.h).
-
-| ESP32-C6-Zero | VL53L5CX breakout | Wire |
-| --- | --- | --- |
-| 3V3 | VIN | Red |
-| GND | GND | Black |
-| GPIO1 | SDA | Blue |
-| GPIO2 | SCL | Green |
+The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Select the diagram for the original soldering layout. The I²C pins follow the [firmware configuration](../firmware/firmware/src/config/config.h).
 
 <p align="center">
-  <a href="components-soldering.png"><img src="components-soldering.png" width="520" alt="Solder-side wiring between the ESP32-C6-Zero and VL53L5CX breakout"></a>
+  <a href="components-soldering.png"><img src="wiring.svg" width="520" alt="ESP32-C6-Zero to VL53L5CX wiring: 3V3 to VIN, GND to GND, GPIO1 to SDA, GPIO2 to SCL"></a>
 </p>
 
 ### Assembly
