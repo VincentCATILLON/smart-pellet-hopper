@@ -26,9 +26,9 @@ def git(*args):
 
 
 def metadata(package):
-    folder = ROOT / "packages" / package
+    folder = ROOT / package
     if package == "firmware":
-        config = (folder / "firmware/src/config/ota.h").read_text()
+        config = (folder / "src/config/ota.h").read_text()
         version = re.search(r'char VERSION\[\] = "([^"]+)"', config)[1]
     else:
         version = (folder / "VERSION").read_text().strip()
@@ -71,7 +71,7 @@ def build(package, folder, version):
     output = output_dir(package, version)
     if package == "firmware":
         run("make", "-C", folder, "test", "ota")
-        config = (folder / "firmware/src/config/ota.h").read_text()
+        config = (folder / "src/config/ota.h").read_text()
         number = int(re.search(r"FILE_VERSION = (\d+);", config)[1])
         return firmware_assets(folder / f".build/ota/hopper-v{version}.zigbee", output, version, number)
     module = folder / "smart-pellet-hopper.mjs"

@@ -27,7 +27,7 @@ class PackageTest(unittest.TestCase):
         self.binary.write_bytes(app)
         package(self.binary, self.root)
         entry, = json.loads((self.root / "index.json").read_text())
-        version = release_version(Path("firmware/src/config/ota.h").read_text())
+        version = release_version(Path("src/config/ota.h").read_text())
         self.assertEqual(entry["url"], f"hopper-v{version}.zigbee")
         self.assertGreater(entry["fileVersion"], 4)
         data = (self.root / entry["url"]).read_bytes()

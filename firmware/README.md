@@ -1,8 +1,8 @@
 # ESP32 Pellet Hopper Sensor
 
-The Arduino firmware is in `firmware/`. It reads the VL53L5CX and reports the average distance from the central 4×4 grid as `pellet_distance` in Zigbee2MQTT.
+The Arduino sketch starts in [firmware.ino](firmware.ino), with its implementation in [src/](src/). It reads the VL53L5CX and reports the average distance from the central 4×4 grid as `pellet_distance` in Zigbee2MQTT.
 
-Install Arduino CLI, the Arduino ESP32 core (version 4.0.0), and the SparkFun VL53L5CX Arduino Library. Run the following commands from `packages/firmware/`.
+Install Arduino CLI, the Arduino ESP32 core (version 4.0.0), and the SparkFun VL53L5CX Arduino Library. Run the following commands from `firmware/`.
 
 ## Arduino CLI
 
@@ -10,8 +10,8 @@ Install Arduino CLI, the Arduino ESP32 core (version 4.0.0), and the SparkFun VL
 export BOARD="esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=8M,PartitionScheme=zigbee,ZigbeeMode=ed,EraseFlash=none"
 export PORT=$(ls /dev/cu.usbmodem* | head -n 1)
 
-arduino-cli compile --fqbn "$BOARD" firmware
-arduino-cli upload --fqbn "$BOARD" --port "$PORT" firmware
+arduino-cli compile --fqbn "$BOARD" .
+arduino-cli upload --fqbn "$BOARD" --port "$PORT" .
 make monitor
 ```
 
@@ -63,7 +63,7 @@ layout (two 0x140000-byte application slots). Install the OTA-capable
 firmware once with `make flash`, then interview the device again in
 Zigbee2MQTT to refresh its endpoint descriptors. Keep its pairing.
 
-1. Set `ota::VERSION` in `firmware/src/config/ota.h` to a stable SemVer
+1. Set `ota::VERSION` in `src/config/ota.h` to a stable SemVer
    release (MAJOR.MINOR.PATCH, up to 16 characters). Increment
    `ota::FILE_VERSION` for each published image, including rebuilds.
    Zigbee2MQTT displays the release as the firmware ID (e.g. `0.4.1`).

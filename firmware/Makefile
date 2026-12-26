@@ -1,6 +1,6 @@
 BOARD := esp32:esp32:esp32c6:CDCOnBoot=cdc,PartitionScheme=zigbee,ZigbeeMode=ed,FlashSize=8M,DebugLevel=info,EraseFlash=none
 PORT ?= $(firstword $(wildcard /dev/cu.usbmodem*))
-SKETCH := firmware
+SKETCH := .
 
 .PHONY: build flash monitor dev ports
 
@@ -24,11 +24,11 @@ CXX ?= c++
 test:
 	python3 -B -m unittest discover -s tests -p "test_*.py"
 	mkdir -p .build
-	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/debounce_test.cpp -o .build/debounce_test
+	$(CXX) -std=c++17 -Wall -Wextra -Isrc tests/debounce_test.cpp -o .build/debounce_test
 	.build/debounce_test
-	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/grid_test.cpp firmware/src/processing/grid_processor.cpp firmware/src/processing/volume_calculator.cpp -o .build/grid_test
+	$(CXX) -std=c++17 -Wall -Wextra -Isrc tests/grid_test.cpp src/processing/grid_processor.cpp src/processing/volume_calculator.cpp -o .build/grid_test
 	.build/grid_test
-	$(CXX) -std=c++17 -Wall -Wextra -Ifirmware/src tests/volume_test.cpp firmware/src/processing/volume_calculator.cpp -o .build/volume_test
+	$(CXX) -std=c++17 -Wall -Wextra -Isrc tests/volume_test.cpp src/processing/volume_calculator.cpp -o .build/volume_test
 	.build/volume_test
 
 .PHONY: ota

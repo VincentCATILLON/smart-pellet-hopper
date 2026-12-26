@@ -21,7 +21,7 @@ def package(binary, output):
         raise ValueError("Expected ESP32-C6 application")
     if len(app) > 0x140000:
         raise ValueError("Application exceeds the Zigbee OTA partition")
-    config = Path("firmware/src/config/ota.h").read_text()
+    config = Path("src/config/ota.h").read_text()
     release = release_version(config)
     fields = dict(re.findall(r"constexpr uint\d+_t (\w+) = (\w+);", config))
     manufacturer, kind, version = (int(fields[k], 0) for k in ("MANUFACTURER", "IMAGE_TYPE", "FILE_VERSION"))

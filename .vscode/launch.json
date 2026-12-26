@@ -6,8 +6,8 @@
       "type": "lldb",
       "request": "launch",
       "args": [],
-      "cwd": "${workspaceFolder}/packages/firmware/tests",
-      "program": "${workspaceFolder}/packages/firmware/tests/build/Debug/outDebug"
+      "cwd": "${workspaceFolder}/firmware/tests",
+      "program": "${workspaceFolder}/firmware/tests/build/Debug/outDebug"
     }
   ]
 }

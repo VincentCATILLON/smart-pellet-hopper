@@ -12,13 +12,13 @@ Print one of each part. Import the STL files in millimeters.
 
 | Part | 3D model | Download |
 | --- | --- | --- |
-| Front cover with sensor opening | [front-wall.stl](front-wall.stl) | [Download front cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/front-wall.stl) |
-| Center frame | [body.stl](body.stl) | [Download frame](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/body.stl) |
-| Rear cover | [back-wall.stl](back-wall.stl) | [Download rear cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/packages/hardware/back-wall.stl) |
+| Front cover with sensor opening | [front-wall.stl](front-wall.stl) | [Download front cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/hardware/front-wall.stl) |
+| Center frame | [body.stl](body.stl) | [Download frame](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/hardware/body.stl) |
+| Rear cover | [back-wall.stl](back-wall.stl) | [Download rear cover](https://raw.githubusercontent.com/VincentCATILLON/smart-pellet-hopper/main/hardware/back-wall.stl) |
 
 ### Soldering
 
-The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Select the diagram for the original soldering layout. The I²C pins follow the [firmware configuration](../firmware/firmware/src/config/config.h).
+The diagram shows the **underside** with the rear cover removed and the USB-C port on the right. Select the diagram for the original soldering layout. The I²C pins follow the [firmware configuration](../firmware/src/config/config.h).
 
 <p align="center">
   <a href="components-soldering.png"><img src="wiring.svg" width="520" alt="ESP32-C6-Zero to VL53L5CX wiring: 3V3 to VIN, GND to GND, GPIO1 to SDA, GPIO2 to SCL"></a>

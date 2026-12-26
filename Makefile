@@ -1,12 +1,12 @@
 .PHONY: test build ota flash monitor ports dev versions package release
 
 test:
-	$(MAKE) -C packages/firmware test
-	node --check packages/zigbee2mqtt/smart-pellet-hopper.mjs
+	$(MAKE) -C firmware test
+	node --check zigbee2mqtt/smart-pellet-hopper.mjs
 	python3 -B tools/release.py versions
 
 build ota flash monitor ports dev:
-	$(MAKE) -C packages/firmware $@
+	$(MAKE) -C firmware $@
 
 versions:
 	python3 -B tools/release.py versions

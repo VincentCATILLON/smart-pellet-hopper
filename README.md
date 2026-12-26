@@ -63,11 +63,11 @@ The sensor looks down at the pellets. As the hopper empties, the measured distan
 
 | Exploded view | Assembled view |
 | :---: | :---: |
-| [![Exploded enclosure showing the two boards and wiring](packages/hardware/preview-opened.png)](packages/hardware/preview-opened.png) | [![Assembled enclosure with the sensor opening and USB-C port](packages/hardware/preview-closed.png)](packages/hardware/preview-closed.png) |
+| [![Exploded enclosure showing the two boards and wiring](hardware/preview-opened.png)](hardware/preview-opened.png) | [![Assembled enclosure with the sensor opening and USB-C port](hardware/preview-closed.png)](hardware/preview-closed.png) |
 
 **Assembled size** · 33.4 × 39.8 × 18.5 mm
 
-Print one of each part in millimeters. [Front cover](packages/hardware/front-wall.stl) · [Center frame](packages/hardware/body.stl) · [Rear cover](packages/hardware/back-wall.stl)
+Print one of each part in millimeters. [Front cover](hardware/front-wall.stl) · [Center frame](hardware/body.stl) · [Rear cover](hardware/back-wall.stl)
 
 ### Wiring
 
@@ -77,12 +77,12 @@ Print one of each part in millimeters. [Front cover](packages/hardware/front-wal
 Bottom view with the rear cover removed and the USB-C port on the right. Select the diagram for the original soldering layout.
 
 <p align="center">
-  <a href="packages/hardware/components-soldering.png"><img src="packages/hardware/wiring.svg" width="520" alt="ESP32-C6-Zero to VL53L5CX wiring: 3V3 to VIN, GND to GND, GPIO1 to SDA, GPIO2 to SCL"></a>
+  <a href="hardware/components-soldering.png"><img src="hardware/wiring.svg" width="520" alt="ESP32-C6-Zero to VL53L5CX wiring: 3V3 to VIN, GND to GND, GPIO1 to SDA, GPIO2 to SCL"></a>
 </p>
 
 </details>
 
-[Download the STL files and follow the assembly guide](packages/hardware/README.md)
+[Download the STL files and follow the assembly guide](hardware/README.md)
 
 ## Software
 
@@ -90,13 +90,13 @@ Bottom view with the rear cover removed and the USB-C port on the right. Select 
 
 The ESP32-C6 reports the first valid reading after startup. It then samples every five seconds and waits for a change of more than 10 mm to remain stable for five minutes before reporting again.
 
-[USB installation and OTA updates](packages/firmware/README.md) · [Firmware releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=firmware)
+[USB installation and OTA updates](firmware/README.md) · [Firmware releases](https://github.com/VincentCATILLON/smart-pellet-hopper/releases?q=firmware)
 
 ### Zigbee2MQTT
 
 Install the external converter, pair the sensor and check that `pellet_distance` appears in the device's **State** tab.
 
-[Pairing guide](packages/zigbee2mqtt/README.md) · [Download the converter](packages/zigbee2mqtt/smart-pellet-hopper.mjs)
+[Pairing guide](zigbee2mqtt/README.md) · [Download the converter](zigbee2mqtt/smart-pellet-hopper.mjs)
 
 ### Home Assistant
 
@@ -108,9 +108,9 @@ Install the external converter, pair the sensor and check that `pellet_distance`
 
 | Guide | Topics |
 | --- | --- |
-| [Hardware](packages/hardware/README.md) | 3D models, soldering and assembly |
-| [Firmware](packages/firmware/README.md) | Flashing, filtering, OTA and diagnostics |
-| [Zigbee2MQTT](packages/zigbee2mqtt/README.md) | Converter installation and pairing |
+| [Hardware](hardware/README.md) | 3D models, soldering and assembly |
+| [Firmware](firmware/README.md) | Flashing, filtering, OTA and diagnostics |
+| [Zigbee2MQTT](zigbee2mqtt/README.md) | Converter installation and pairing |
 | [Home Assistant](https://github.com/VincentCATILLON/ha-pellet-hopper) | Helper setup, measurements and volume calculations |
 
 ## Contributing
