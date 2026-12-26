@@ -116,3 +116,7 @@ Install the external converter, pair the sensor and check that `pellet_distance`
 ## Contributing
 
 [Open an issue](https://github.com/VincentCATILLON/smart-pellet-hopper/issues) to report a problem or suggest a feature. See the [contributing guide](CONTRIBUTING.md) for build commands, tests and releases.
+
+## License
+
+[MIT License](LICENSE) © 2026 Vincent Catillon.
