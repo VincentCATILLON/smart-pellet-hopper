@@ -33,6 +33,18 @@ class HopperVolumes:
         return 100 * self.remaining_l / self.capacity_l
 
 
+def display_volume(volumes: HopperVolumes, previous: float | None) -> float:
+    """Suppress jitter relative to the last published value, not the last sample."""
+    current = round(volumes.remaining_l, 2)
+    if previous is None or current <= 0 or current >= round(volumes.capacity_l, 2):
+        return current
+    # Limit the deadband to 1% of capacity for small hoppers.
+    threshold = min(0.4, volumes.capacity_l / 100)
+    if round(abs(current - previous), 2) < threshold:
+        return previous
+    return current
+
+
 def display_fill(percent: float, previous: int | None) -> int:
     """Hold the last integer an extra 0.2 percentage points past a rounding boundary."""
     if previous is not None and previous - 0.7 < percent < previous + 0.7:
